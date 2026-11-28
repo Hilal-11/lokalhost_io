@@ -159,6 +159,8 @@ export interface InstallationTabsProps {
   componentFileName: string;
   componentCode: string;
   language?: string;
+  /** Additional source files copied after the main component (e.g. helpers it imports). */
+  extraFiles?: { fileName: string; code: string; language?: string }[];
 }
 
 export function InstallationTabs({
@@ -169,6 +171,7 @@ export function InstallationTabs({
   componentFileName,
   componentCode,
   language = "tsx",
+  extraFiles = [],
 }: InstallationTabsProps) {
   const [mode, setMode] = useState<"cli" | "manual">(registry ? "cli" : "manual");
 
@@ -189,6 +192,12 @@ export function InstallationTabs({
     title: "Copy the source code",
     content: <CodePanel code={componentCode} language={language} fileName={componentFileName} collapsible />,
   });
+  for (const file of extraFiles) {
+    manualSteps.push({
+      title: `Copy ${file.fileName.split("/").pop()} next to it`,
+      content: <CodePanel code={file.code} language={file.language ?? "ts"} fileName={file.fileName} collapsible />,
+    });
+  }
   manualSteps.push({
     title: "Update the import paths to match your project setup.",
     content: null,

@@ -485,6 +485,69 @@
       ]
     },
     {
+      "name": "media-sphere",
+      "type": "registry:ui",
+      "description": "An immersive 3D gallery: image and video cards on the inside of a sphere, drag to look around with inertia, depth blur and fade toward the edges. Pure CSS 3D + one rAF loop.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://localhostui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/lokalhost_io/creativity/media-sphere/media-sphere.tsx",
+          "type": "registry:ui",
+          "target": "components/lokalhost_io/creativity/media-sphere/media-sphere.tsx"
+        },
+        {
+          "path": "components/lokalhost_io/creativity/media-sphere/sphere-math.ts",
+          "type": "registry:lib",
+          "target": "components/lokalhost_io/creativity/media-sphere/sphere-math.ts"
+        }
+      ]
+    },
+    {
+      "name": "constellation-map",
+      "type": "registry:ui",
+      "description": "A calm, breathing radial network map: root, hubs and leaves with live-following lines, branch highlighting, popovers and a mobile tree fallback. No d3, one rAF loop.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://localhostui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/lokalhost_io/creativity/constellation-map/constellation-map.tsx",
+          "type": "registry:ui",
+          "target": "components/lokalhost_io/creativity/constellation-map/constellation-map.tsx"
+        },
+        {
+          "path": "components/lokalhost_io/creativity/constellation-map/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/lokalhost_io/creativity/constellation-map/popover.tsx"
+        },
+        {
+          "path": "components/lokalhost_io/creativity/constellation-map/tree-fallback.tsx",
+          "type": "registry:ui",
+          "target": "components/lokalhost_io/creativity/constellation-map/tree-fallback.tsx"
+        },
+        {
+          "path": "components/lokalhost_io/creativity/constellation-map/layout.ts",
+          "type": "registry:lib",
+          "target": "components/lokalhost_io/creativity/constellation-map/layout.ts"
+        },
+        {
+          "path": "components/lokalhost_io/creativity/constellation-map/motion.ts",
+          "type": "registry:lib",
+          "target": "components/lokalhost_io/creativity/constellation-map/motion.ts"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "dependencies": [

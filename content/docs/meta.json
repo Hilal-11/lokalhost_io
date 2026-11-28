@@ -15,6 +15,10 @@
         "/components/code-blocks/component-preview",
         "/components/code-blocks/code-block",
 
+        "---Creativity---",
+        "/components/creativity/media-sphere",
+        "/components/creativity/constellation-map",
+
         "---AI Micro Components---",
         "/components/micro-ai-components/prompt-composer",
         "/components/micro-ai-components/streaming-message",
