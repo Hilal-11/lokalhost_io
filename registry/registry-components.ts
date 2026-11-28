@@ -15,6 +15,7 @@ import { SITE_URL } from "@/lib/site";
 
 const r = (name: string) => `${SITE_URL}/r/${name}.json`;
 const MA = "components/lokalhost_io/micro-ai-components";
+const CR = "components/lokalhost_io/creativity";
 const CN = ["clsx", "tailwind-merge"];
 
 /** The `success` token used by Agent Plan and Inline AI diffs (added to globals.css). */
@@ -219,5 +220,36 @@ export const component: Registry = [
     dependencies: ["@radix-ui/react-dialog", "motion", "lucide-react", ...CN],
     registryDependencies: [r("utils"), r("shimmer-text")],
     files: [{ path: `${MA}/image-gen/image-gen.tsx`, type: "registry:ui" }],
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Creativity                                                       */
+  /* ---------------------------------------------------------------- */
+  {
+    name: "media-sphere",
+    type: "registry:ui",
+    description:
+      "An immersive 3D gallery: image and video cards on the inside of a sphere, drag to look around with inertia, depth blur and fade toward the edges. Pure CSS 3D + one rAF loop.",
+    dependencies: [...CN],
+    registryDependencies: [r("utils")],
+    files: [
+      { path: `${CR}/media-sphere/media-sphere.tsx`, type: "registry:ui" },
+      { path: `${CR}/media-sphere/sphere-math.ts`, type: "registry:lib" },
+    ],
+  },
+  {
+    name: "constellation-map",
+    type: "registry:ui",
+    description:
+      "A calm, breathing radial network map: root, hubs and leaves with live-following lines, branch highlighting, popovers and a mobile tree fallback. No d3, one rAF loop.",
+    dependencies: [...CN],
+    registryDependencies: [r("utils")],
+    files: [
+      { path: `${CR}/constellation-map/constellation-map.tsx`, type: "registry:ui" },
+      { path: `${CR}/constellation-map/popover.tsx`, type: "registry:ui" },
+      { path: `${CR}/constellation-map/tree-fallback.tsx`, type: "registry:ui" },
+      { path: `${CR}/constellation-map/layout.ts`, type: "registry:lib" },
+      { path: `${CR}/constellation-map/motion.ts`, type: "registry:lib" },
+    ],
   },
 ];

@@ -20,6 +20,10 @@ import InstallCommand from "@/components/lokalhost_io/micro-ai-components/instal
 import CopyPageMarkdown from "@/components/lokalhost_io/micro-ai-components/copy-page-markdown";
 import { ModelPicker, defaultModels } from "@/components/lokalhost_io/micro-ai-components/model-picker";
 import ModelsSelector from "@/components/lokalhost_io/micro-ai-components/models-selector";
+import { MediaSphere } from "@/components/lokalhost_io/creativity/media-sphere/media-sphere";
+import { photoItems } from "@/components/lokalhost_io/creativity/media-sphere/demo-data";
+import { ConstellationMap } from "@/components/lokalhost_io/creativity/constellation-map/constellation-map";
+import { localhostuiBrandedMap } from "@/components/lokalhost_io/creativity/constellation-map/brand";
 
 /* ------------------------------------------------------------------ */
 /* Card previews for the /docs overview, keyed by docs URL.           */
@@ -101,7 +105,34 @@ export const ModelPickerComponent = () => {
   );
 };
 
+/** Small, auto-rotating sphere — `inert` keeps it out of the tab order inside the card link. */
+const MediaSpherePreview = () => (
+  <div inert className="h-full w-full">
+    <MediaSphere
+      items={photoItems.slice(0, 14)}
+      rings={[-14, 14]}
+      spacing={36}
+      radius={440}
+      perspective={440}
+      cardWidth="clamp(70px, 26cqw, 120px)"
+      autoRotateSpeed={8}
+      maxBlur={5}
+      aria-label="Media Sphere preview"
+      className="h-full bg-transparent dark:bg-transparent"
+    />
+  </div>
+);
+
+/** Scaled-down radial map (mobileFallback="scale" keeps it radial in a small card). */
+const ConstellationMapPreview = () => (
+  <div inert className="h-full w-full">
+    <ConstellationMap data={localhostuiBrandedMap} height="100%" padding={28} mobileFallback="scale" draggable={false} aria-label="Constellation Map preview" className="h-full" />
+  </div>
+);
+
 export const componentPreviews: Record<string, ComponentType> = {
+  "/docs/components/creativity/constellation-map": ConstellationMapPreview,
+  "/docs/components/creativity/media-sphere": MediaSpherePreview,
   "/docs/components/buttons/download-button": DownloadButtonPreview,
   "/docs/components/code-blocks/component-preview": () => (
     <LayeredShots
