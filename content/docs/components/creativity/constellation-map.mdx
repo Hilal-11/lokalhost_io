@@ -1,0 +1,235 @@
+---
+title: Constellation Map
+description: A calm, breathing network map for your product ecosystem — a root, hubs and leaves as chips joined by thin lines. Nodes drift slowly, can be dragged anywhere, highlight by branch and open small popovers.
+---
+import ConstellationMapDemo from "@/components/lokalhost_io/creativity/constellation-map/demo";
+import ConstellationMapDarkDemo from "@/components/lokalhost_io/creativity/constellation-map/demo-dark";
+import { constellationMapProps, mapHubProps, mapLeafProps } from "./constellation-map-props";
+
+## Preview
+
+<Preview link="creativity/constellation-map" registry="constellation-map" isBlock language="tsx" comment={["Drag any node — even the centre", "Hover a hub or leaf", "Tab + arrow keys work"]} code={`import { ConstellationMap, type MapData } from "@/components/lokalhost_io/creativity/constellation-map/constellation-map";
+
+const data: MapData = {
+  root: { label: "localhostui", icon: <img src="/icon.svg" alt="" className="size-full" /> },
+  hubs: [
+    {
+      id: "ui",
+      label: "UI components",
+      description: "Copy-paste React components, built on Tailwind and shadcn conventions.",
+      leaves: [
+        { id: "buttons", label: "Buttons & inputs", description: "Accessible form primitives." },
+        { id: "motion", label: "Motion components", description: "Animated text, marquees, 3D galleries.", href: "/docs/motion" },
+      ],
+    },
+    // …more hubs
+  ],
+  links: [["ui", "ai-ui"]],
+};
+
+export function Ecosystem() {
+  return (
+    <section className="bg-[#FAF9F6]">
+      <ConstellationMap data={data} />
+    </section>
+  );
+}`}>
+  <ConstellationMapDemo />
+</Preview>
+
+## Installation
+
+<ManualInstallation
+  registry="constellation-map"
+  dependencies="clsx tailwind-merge"
+  utilsCode={`import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}`}
+  componentFileName="components/lokalhost_io/creativity/constellation-map/constellation-map.tsx"
+  extraFiles={[
+    { fileName: "components/lokalhost_io/creativity/constellation-map/layout.ts" },
+    { fileName: "components/lokalhost_io/creativity/constellation-map/motion.ts" },
+    { fileName: "components/lokalhost_io/creativity/constellation-map/popover.tsx" },
+    { fileName: "components/lokalhost_io/creativity/constellation-map/tree-fallback.tsx" },
+  ]}
+/>
+
+The only runtime dependency is React — no d3, no physics or animation library. Requires Tailwind CSS v4 (it uses container queries and the `starting:` variant).
+
+### Fonts
+
+The wordmark and popovers use your `font-sans`; hub and leaf chips use your `font-mono`. Both come from your Tailwind theme, so the map picks up whatever fonts the site already uses (Geist and Geist Mono here). Labels are re-measured once `document.fonts.ready` resolves, so a late-loading font never leaves a line ending in the wrong place.
+
+## Usage
+
+```tsx
+import { ConstellationMap } from "@/components/lokalhost_io/creativity/constellation-map/constellation-map";
+
+<ConstellationMap
+  data={data}
+  onNodeClick={(node) => track("map_click", { id: node.id })}
+/>
+```
+
+## Data format
+
+```ts
+type MapData = {
+  root: { label: string; icon?: React.ReactNode; href?: string };
+  hubs: MapHub[];
+  links?: [string, string][]; // extra lines between any two node ids
+};
+
+type MapHub = {
+  id: string;
+  label: string;
+  description?: string;
+  href?: string;
+  angle?: number; // manual placement, degrees (0 = right, clockwise)
+  leaves: MapLeaf[];
+};
+
+type MapLeaf = {
+  id: string;
+  label: string;
+  description?: string;
+  href?: string;
+  badge?: "new" | "beta" | "pro";
+};
+```
+
+5–7 hubs with 2–6 leaves each read best — up to about 80 nodes in total. Ids must be unique across the whole map. Nodes with an `href` render as links; the rest are buttons. Pass your own logo as `root.icon` — the demos use the app icon (`app/icon.svg`, served at `/icon.svg`).
+
+## Examples
+
+### Dark, with parallax
+
+Wrap the map in a `dark` element (or use your site's dark mode). `parallax` shifts the whole map a few pixels away from the cursor. Dragging works here too.
+
+<Preview link="creativity/constellation-map" registry="constellation-map" isBlock language="tsx" code={`<div className="dark rounded-xl bg-[#0E0E0D]">
+  <ConstellationMap data={data} parallax breatheIntensity={1.2} seed={11} />
+</div>`}>
+  <ConstellationMapDarkDemo />
+</Preview>
+
+### Dragging
+
+Dragging is on by default. Grab any chip — the root included — and drop it anywhere:
+
+- The dropped node keeps its new position, and everything it would overlap eases out of the way.
+- Dragging a hub brings its leaves along.
+- Lines follow live while you drag.
+- Dropped positions are remembered as fractions of the map, so they survive resizes.
+
+```tsx
+<ConstellationMap data={data} />                     // drag, stays where dropped
+<ConstellationMap data={data} dragMode="spring" />   // drag, springs back home
+<ConstellationMap data={data} draggable={false} />   // static
+```
+
+A drag never triggers a click, and links don't navigate after a drag. On touch screens, chips use `touch-action: none` so they can be dragged; swipe on empty space to scroll the page.
+
+### Custom popover
+
+`renderPopover` replaces the card content. The card keeps its placement, hover bridge and dialog semantics.
+
+```tsx
+<ConstellationMap
+  data={data}
+  renderPopover={(node) => (
+    <div className="space-y-2">
+      <p className="text-sm font-medium">{node.label}</p>
+      <p className="text-sm text-neutral-500">{node.description}</p>
+      {"leaves" in node && <p className="text-xs text-neutral-400">{node.leaves.length} items</p>}
+    </div>
+  )}
+/>
+```
+
+### Manual hub placement
+
+```tsx
+hubs: [
+  { id: "ui", label: "UI components", angle: -90, leaves: [...] },   // top
+  { id: "ai", label: "AI interfaces", angle: 0, leaves: [...] },      // right
+]
+```
+
+## How it works
+
+1. **Layout** (`layout.ts`, computed once per size). Hubs sit on an ellipse (34% × 36% of the container) starting at -100°. Each hub's leaves fan outward along the root → hub direction over ±(25° + 12° × count), at alternating edge-to-edge distances (≈58px and ≈92px) with seeded jitter. Then positions are scaled toward the centre until every label box fits, 30 passes of box repulsion push overlapping labels apart (the root never moves, hubs barely), and every box is clamped inside the padding. If overlaps remain, the radii shrink by 5% and it tries again.
+2. **Breathing** (`motion.ts`). Each node drifts around its home on a sum of two slow sines per axis (0.08–0.18 Hz, so one breath takes 6–12 s) with its own seeded phases: 2px for the root, 5px for hubs, 8px for leaves. The whole graph also scales 1 → 1.008 → 1 every 8 s. The drift never moves the layout itself.
+3. **Lines** are recomputed every frame from the live positions. Each one is trimmed to the exact rounded border of both chips (a ray / rounded-rectangle intersection: straight edges or the corner circles), so it meets the chip cleanly instead of floating near it or crossing over the text.
+4. **Hard bounds.** After the offsets, every label box is clamped inside the padded container again — nothing is ever clipped.
+5. **Stillness where you look.** The hovered or dragged node and its direct neighbours ease to a standstill, so the text you're reading holds still.
+6. **Smooth sub-pixel motion.** Each chip is its own compositor layer (`will-change: transform`) and moves with `translate3d` at sub-pixel precision. Slow drift glides instead of stepping a whole pixel at a time.
+
+## Theming
+
+Colours are CSS variables on the wrapper, with dark-mode values built in. Override any of them with `className` or `style`:
+
+| Variable | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--cm-ink` | `#141413` | `#ECEAE4` | Wordmark, hubs, popover title, accent |
+| `--cm-muted` | `#5E5D59` | `#9C9A92` | Leaves, descriptions |
+| `--cm-line` | `#D9D6CE` | `#2A2925` | Lines, tree connector |
+| `--cm-line-active` | `#A8A59C` | `#5C5A53` | Highlighted lines |
+| `--cm-card` | `#FFFFFF` | `#1A1A18` | Chip and popover background |
+| `--cm-card-border` | `#EEECE6` | `#2A2925` | Chip and popover borders |
+| `--cm-accent` | `--cm-ink` (or `accentColor`) | | Default icon, “new” badge, focus ring |
+
+Everything is monochrome by default; pass `accentColor` only if you want a brand colour.
+
+```tsx
+<ConstellationMap data={data} className="[--cm-line:#cbd5e1] [--cm-line-active:#64748b]" />
+```
+
+The map background is transparent, so it sits on whatever page colour you use.
+
+## Responsive
+
+| Width | Behaviour |
+| --- | --- |
+| ≥ 900px | Full radial map. |
+| 600–899px | Same map with smaller type (hubs 12.5px, leaves 11px) and tighter leaf fans. |
+| under 600px | A vertical tree: the root on top, hubs as an accordion, leaves as chips with their details inline. Same data, same content. Change it with `mobileFallback`. |
+
+Breakpoints use container queries, so they follow the map's own width, not the window. On resize the layout re-runs (debounced 100ms) and nodes glide from their old positions to the new ones over 400ms.
+
+## Props
+
+<PropsTable title="ConstellationMap" rows={constellationMapProps} initialRows={10} />
+<PropsTable title="MapHub" rows={mapHubProps} />
+<PropsTable title="MapLeaf" rows={mapLeafProps} />
+
+## Interaction
+
+| Input | Action |
+| --- | --- |
+| Hover / focus a hub | Highlights the hub, its leaves and their lines; everything else fades to 35%. The popover opens after 120ms. |
+| Hover / focus a leaf | Highlights the leaf, its hub and the path to the root, then opens the popover. |
+| Move onto the popover | It stays open — there is an invisible bridge and a 200ms grace period. |
+| Click a node | Links navigate. Buttons pin their popover open; click again or outside to close. |
+| Drag a node | Moves it (a hub brings its leaves). It stays where you drop it and the rest makes room; `dragMode="spring"` sends it back home. |
+| Tap (touch) | First tap opens the popover, the “Learn more” link navigates, a tap outside closes it. |
+| `Tab` | Root → hub 1 → its leaves → hub 2 → … |
+| Arrow keys | Move between siblings (hubs, or leaves of the same hub). |
+| `Escape` | Closes the popover and keeps focus on the node. |
+
+## Accessibility
+
+- Every node is a real `<button>` (or `<a>` when it has an `href`) in a logical tab order, with a visible focus ring. Nodes with a popover expose `aria-haspopup="dialog"` and `aria-expanded`.
+- The popover is a non-modal `role="dialog"` labelled by its title, placed right after its node in the DOM, so `Tab` reaches the “Learn more” link next.
+- The SVG lines are `aria-hidden`. A visually hidden nested list repeats the root → hub → leaf structure (with descriptions) for screen readers.
+- With `prefers-reduced-motion`: no breathing, no parallax, no line drawing — the map simply fades in.
+
+## Performance
+
+- One `requestAnimationFrame` loop. It writes `transform` on each chip and the four coordinates on each line directly to the DOM — no React state changes per frame.
+- Label sizes are measured only on layout (mount, fonts loaded, resize) — never inside the loop.
+- The loop stops when the map is off-screen (`IntersectionObserver`), the tab is hidden, or nothing is moving (`breathe={false}` and no hover, drag or tween).
+- Comfortably 60fps with 80 nodes.
+- SSR: the server renders a static home layout (in percentages, so it fits any width). The client measures, lays out and plays the entrance once the map scrolls into view — no hydration warnings and no layout jump. Without JavaScript the static map is still shown.

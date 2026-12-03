@@ -1,0 +1,121 @@
+{
+    "footer_heading": "At Lokalhost.io, we give developers, startups and creative teams production-ready React components, AI-native UI, blocks, landing pages, templates and mobile UI kits — copy-paste, download or install with one command.",
+    "creator_name": "@hilal",
+    "link": "",
+    "footerServicesItems": [
+        {
+            "id": "products",
+            "service_title": "Products",
+            "services": [
+                { "service": "Web Components", "navigateTo": "/docs" },
+                { "service": "AI UI Components", "navigateTo": "/docs/components/micro-ai-components/prompt-composer" },
+                { "service": "Blocks", "navigateTo": "/docs/blocks" },
+                { "service": "Landing Pages", "navigateTo": "/docs/blocks/landing-pages" },
+                { "service": "Auth Screens", "navigateTo": "/docs/blocks/login-and-signup" },
+                { "service": "Web Templates", "navigateTo": "/templates" },
+                { "service": "Mobile UI Kit", "navigateTo": "/mobile" },
+                { "service": "Mobile Components", "navigateTo": "/mobile/components" },
+                { "service": "Mobile Screens", "navigateTo": "/mobile/screens" },
+                { "service": "Mobile Blocks", "navigateTo": "/mobile/blocks" },
+                { "service": "Mobile App Templates", "navigateTo": "/mobile/templates" },
+                { "service": "Design Systems", "navigateTo": "/designs" },
+                { "service": "Desktop Software", "navigateTo": "/softwares" },
+                { "service": "Custom Work Request", "navigateTo": "/custom-work" },
+                { "service": "Freelancing Work", "navigateTo": "/custom-work" },
+                { "service": "Pro Access", "navigateTo": "/pricing" }
+            ]
+        },
+        {
+            "id": "pages",
+            "service_title": "Pages",
+            "services": [
+                { "service": "Home", "navigateTo": "/" },
+                { "service": "Docs", "navigateTo": "/docs" },
+                { "service": "Installation & CLI", "navigateTo": "/docs/installation" },
+                { "service": "Components", "navigateTo": "/docs#components" },
+                { "service": "Blocks", "navigateTo": "/docs/blocks" },
+                { "service": "Templates", "navigateTo": "/templates" },
+                { "service": "Mobile Docs", "navigateTo": "/mobile/introduction" },
+                { "service": "Mobile CLI", "navigateTo": "/mobile/cli" },
+                { "service": "Mobile Theming", "navigateTo": "/mobile/theming" },
+                { "service": "Contributing", "navigateTo": "/mobile/contributing" },
+                { "service": "Team & About", "navigateTo": "/team" },
+                { "service": "Pricing", "navigateTo": "/pricing" },
+                { "service": "Account & Billing", "navigateTo": "/account/billing" },
+                { "service": "Contact", "navigateTo": "/contact" },
+                { "service": "Report a Bug", "navigateTo": "/contact" },
+                { "service": "Feedback", "navigateTo": "/contact" },
+                { "service": "About Developer", "navigateTo": "https://hila-11.com" }
+            ]
+        },
+        {
+            "id": "web-components",
+            "service_title": "Web Components",
+            "services": [
+                { "service": "Prompt Composer", "navigateTo": "/docs/components/micro-ai-components/prompt-composer" },
+                { "service": "Streaming Message", "navigateTo": "/docs/components/micro-ai-components/streaming-message" },
+                { "service": "Reasoning Panel", "navigateTo": "/docs/components/micro-ai-components/reasoning-panel" },
+                { "service": "Message Actions", "navigateTo": "/docs/components/micro-ai-components/message-actions" },
+                { "service": "Tool Call", "navigateTo": "/docs/components/micro-ai-components/tool-call" },
+                { "service": "Agent Plan", "navigateTo": "/docs/components/micro-ai-components/agent-plan" },
+                { "service": "Citations", "navigateTo": "/docs/components/micro-ai-components/citations" },
+                { "service": "Voice Orb", "navigateTo": "/docs/components/micro-ai-components/voice-orb" },
+                { "service": "AI Command Palette", "navigateTo": "/docs/components/micro-ai-components/ai-command" },
+                { "service": "Image Generation", "navigateTo": "/docs/components/micro-ai-components/image-gen" },
+                { "service": "Composer Actions", "navigateTo": "/docs/components/micro-ai-components/composer-actions" },
+                { "service": "Model Picker", "navigateTo": "/docs/components/micro-ai-components/model-picker" },
+                { "service": "Model Selector", "navigateTo": "/docs/components/micro-ai-components/models-selector" },
+                { "service": "Install Command", "navigateTo": "/docs/components/micro-ai-components/install-command" },
+                { "service": "Copy Page Markdown", "navigateTo": "/docs/components/micro-ai-components/copy-page-markdown" },
+                { "service": "Code Block", "navigateTo": "/docs/components/code-blocks/code-block" },
+                { "service": "Component Preview", "navigateTo": "/docs/components/code-blocks/component-preview" },
+                { "service": "Download Button", "navigateTo": "/docs/components/buttons/download-button" }
+            ]
+        },
+        {
+            "id": "blocks",
+            "service_title": "Blocks",
+            "services": [
+                { "service": "All Blocks", "navigateTo": "/docs/blocks" },
+                { "service": "Landing Pages", "navigateTo": "/docs/blocks/landing-pages" },
+                { "service": "Hero Sections", "navigateTo": "/docs/blocks/hero-sections" },
+                { "service": "Feature Sections", "navigateTo": "/docs/blocks/feature-sections" },
+                { "service": "Bento Grids", "navigateTo": "/docs/blocks/bento-grids" },
+                { "service": "Logo Clouds", "navigateTo": "/docs/blocks/logo-clouds" },
+                { "service": "Testimonials", "navigateTo": "/docs/blocks/testimonials" },
+                { "service": "Pricing Sections", "navigateTo": "/docs/blocks/pricing-sections" },
+                { "service": "Call to Action", "navigateTo": "/docs/blocks/call-to-action" },
+                { "service": "FAQs", "navigateTo": "/docs/blocks/faqs" },
+                { "service": "Navbars", "navigateTo": "/docs/blocks/navbars" },
+                { "service": "Footers", "navigateTo": "/docs/blocks/footers" },
+                { "service": "Backgrounds", "navigateTo": "/docs/blocks/backgrounds" },
+                { "service": "Illustrations", "navigateTo": "/docs/blocks/illustrations" },
+                { "service": "Shaders", "navigateTo": "/docs/blocks/shaders" },
+                { "service": "Login and Signup", "navigateTo": "/docs/blocks/login-and-signup" },
+                { "service": "Contact Sections", "navigateTo": "/docs/blocks/contact-sections" }
+            ]
+        },
+        {
+            "id": "roadmap",
+            "service_title": "Roadmap",
+            "services": [
+                { "service": "SaaS Boilerplates", "navigateTo": "/templates" },
+                { "service": "Full-Stack Starter Kits", "navigateTo": "/templates" },
+                { "service": "Premium Admin Dashboards", "navigateTo": "/templates" },
+                { "service": "Single-Page Landings", "navigateTo": "/docs/blocks/landing-pages" },
+                { "service": "Login & Signup Pages", "navigateTo": "/docs/blocks/login-and-signup" },
+                { "service": "Shader Backgrounds", "navigateTo": "/docs/blocks/shaders" },
+                { "service": "Background Patterns", "navigateTo": "/docs/blocks/backgrounds" },
+                { "service": "AI Chatbot UI Kits", "navigateTo": "/docs/components/micro-ai-components/prompt-composer" },
+                { "service": "AI Voice Agent UI", "navigateTo": "/docs/components/micro-ai-components/voice-orb" },
+                { "service": "Mobile App Templates", "navigateTo": "/mobile/templates" },
+                { "service": "Flutter Starter Apps", "navigateTo": "/mobile/templates" },
+                { "service": "React Native Starters", "navigateTo": "/mobile/templates" },
+                { "service": "Figma Design Kits", "navigateTo": "/designs" },
+                { "service": "API Starter Backends", "navigateTo": "/custom-work" },
+                { "service": "Chrome Extension Kits", "navigateTo": "/custom-work" },
+                { "service": "Request a Product", "navigateTo": "/contact" }
+            ]
+        }
+    ]
+}

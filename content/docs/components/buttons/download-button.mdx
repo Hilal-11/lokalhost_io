@@ -1,0 +1,70 @@
+---
+title: Download Button
+description: Platform-aware download buttons for Mac, Windows and Linux with a spring text-roll hover, monochrome primary and secondary variants, and OS detection.
+---
+import DownloadButtonGroup, { DownloadButton } from "@/components/lokalhost_io/buttons/download-button";
+import { downloadButtonProps } from "./download-button-props";
+
+## Preview
+
+<Preview link="buttons/download-button" registry="download-button" language="tsx" code={`import DownloadButtonGroup from "@/components/lokalhost_io/buttons/download-button";
+
+<DownloadButtonGroup
+  highlightDetected
+  config={{
+    mac: { downloadUrl: "/downloads/app.dmg" },
+    windows: { downloadUrl: "/downloads/app.exe" },
+    linux: { downloadUrl: "/downloads/app.AppImage" },
+  }}
+/>`}>
+  <div className="flex flex-col items-center gap-6">
+    <DownloadButtonGroup highlightDetected config={{ mac: { downloadUrl: "" }, windows: { downloadUrl: "" }, linux: { downloadUrl: "" } }} />
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <DownloadButton platform="mac" size="lg" radius="full" iconPosition="right" />
+      <DownloadButton platform="windows" size="lg" radius="full" variant="secondary" iconPosition="right" />
+    </div>
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <DownloadButton platform="linux" size="sm" variant="secondary" />
+      <DownloadButton platform="custom" size="md" isLoading loadingText="Preparing…" />
+      <DownloadButton platform="windows" size="md" disabled />
+    </div>
+  </div>
+</Preview>
+
+## Installation
+
+<ManualInstallation
+  registry="download-button"
+  dependencies="motion react-icons"
+  componentFileName="components/lokalhost_io/buttons/download-button.tsx"
+/>
+
+## Usage
+
+```tsx
+import DownloadButtonGroup, { DownloadButton } from "@/components/lokalhost_io/buttons/download-button";
+
+// All three platforms; the visitor's OS becomes the primary button
+<DownloadButtonGroup highlightDetected config={{ mac: { downloadUrl: "/app.dmg" } }} />
+
+// A single button
+<DownloadButton platform="mac" as="a" href="/app.dmg" fileName="App.dmg" variant="primary" size="lg" />
+```
+
+Hovering (or keyboard-focusing) rolls the label up while an identical copy rolls in from below. Pressing scales the button to 0.97. Every platform ships with a monochrome icon; pass `icon` to replace it.
+
+### Custom colors
+
+The default look is monochrome. To match a brand, swap only the colors — shape, size and shadows stay intact:
+
+```tsx
+<DownloadButton
+  platform="mac"
+  colorClassName="bg-zinc-900 text-white border border-zinc-950 hover:bg-black"
+  wrapperColorClassName="bg-zinc-800 text-white"
+/>
+```
+
+## Props
+
+<PropsTable rows={downloadButtonProps} />

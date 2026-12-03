@@ -1,0 +1,95 @@
+---
+title: Copy Page markdown 
+description: A split button that copies the page as Markdown or opens it in ChatGPT, Claude, v0 and more.
+---
+## Preview
+import CopyPageMarkdown from "@/components/lokalhost_io/micro-ai-components/copy-page-markdown";
+import { RiGrokAiFill } from "react-icons/ri";
+import { FiCopy } from "react-icons/fi";
+
+<Preview link="micro-ai-components/copy-page-markdown" registry="copy-page-markdown" isBlock={true} language="tsx" code={`
+<CopyPageMarkdowns
+    pageUrl={pageUrl}
+    markdown={rawMarkdown}
+    extraItems={[
+    {
+        id: "open-grok",
+        label: "Open in Grok",
+        icon: <RiGrokAiFill size={18} />,
+        external: true,
+        onSelect: () => window.open("https://grok.com/...", "_blank"),
+    },
+    ]}
+/>
+`}>
+    {/* Default — no props, relies on window.location.href fallback */}
+<CopyPageMarkdown />
+
+{/* Explicit pageUrl only */}
+<CopyPageMarkdown pageUrl="https://localhostui.com/docs/components/micro-ai-components/copy-page-markdown" />
+
+{/* markdown + pageUrl together */}
+<CopyPageMarkdown
+  pageUrl="https://localhostui.com/docs/components/micro-ai-components/copy-page-markdown"
+  markdown={`# Copy Page Markdown\n\nA dropdown for copying/viewing this page as markdown.`}
+/>
+
+{/* githubUrl adds an "Open in GitHub" item */}
+<CopyPageMarkdown
+  pageUrl="https://localhostui.com/docs/components/micro-ai-components/copy-page-markdown"
+  githubUrl="https://github.com/Hilal-11/lokalhost.io/blob/main/content/docs/components/micro-ai-components/copy-page-markdown.mdx"
+/>
+
+{/* extraItems — appended after the default set */}
+<CopyPageMarkdown
+  pageUrl="https://localhostui.com/docs/components/micro-ai-components/copy-page-markdown"
+  extraItems={[
+    {
+      id: "open-grok",
+      label: "Open in Grok",
+      icon: <RiGrokAiFill size={18} />,
+      external: true,
+    },
+  ]}
+/>
+
+{/* items — full override, replaces the built-in default set entirely */}
+<CopyPageMarkdown
+  pageUrl="https://localhostui.com/docs/components/micro-ai-components/copy-page-markdown"
+  items={[
+    {
+      id: "copy-md",
+      label: "Copy as Markdown",
+      icon: <FiCopy size={18} />,
+      external: false,
+    },
+    {
+      id: "open-grok",
+      label: "Open in Grok",
+      icon: <RiGrokAiFill size={18} />,
+      external: true,
+    },
+  ]}
+/>
+</Preview>
+
+## Installation
+import ManualInstallation from "@/components/mdx/manual-installation";
+
+<ManualInstallation
+  registry="copy-page-markdown"
+  dependencies="motion react-icons"
+  utilsCode={`import { ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}`}
+  componentFileName="components/lokalhost_io/micro-ai-components/copy-page-markdown.tsx"
+/>
+
+## Props
+import PropsTable from "@/components/mdx/props-table";
+import {copyPageMarkdownsProps} from "./copy-page-markdown-props";
+
+<PropsTable rows={copyPageMarkdownsProps} />

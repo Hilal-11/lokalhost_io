@@ -1,0 +1,143 @@
+---
+title: Component Preview
+description: A Preview / Code tabbed container for showcasing live components next to their source.
+---
+## Preview
+import { ComponentPreview } from "@/components/lokalhost_io/code-blocks/component-preview";
+
+<Preview link="code-blocks/component-preview" registry="code-preview-block" isBlock={true} language="tsx" code={`
+<ComponentPreview
+    code={code}
+    language="tsx"
+    frameClassName="bg-neutral-100 dark:bg-neutral-900"
+    lightTheme="catppuccin-latte"
+    darkTheme="tokyo-night"
+    maxCodeHeight={400}
+    showLineNumbers={true}>
+</ComponentPreview>`}>
+    <ComponentPreview
+          code={` function InstallDropdown({ slug }: { slug: string }) {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<PackageManager>("npx");
+  const [copied, setCopied] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+        
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+        
+  const command = packageCommands[selected](slug);
+        
+  const handleCopy = async () => {
+    if (copied) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(command);
+      } else {
+        const el = document.createElement("textarea");
+        el.value = command;
+        el.style.cssText = "position:absolute;left:-9999px;top:-9999px";
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  };`}
+          language="tsx"
+          frameClassName="bg-neutral-100 dark:bg-neutral-900"
+          lightTheme="catppuccin-latte"
+          darkTheme="tokyo-night"
+          maxCodeHeight={500}
+          showLineNumbers={true}
+        >
+    </ComponentPreview>
+</Preview>
+
+<Preview link="code-blocks/component-preview" registry="code-preview-block" isBlock={true} language="tsx" code={`
+<ComponentPreview
+    code={code}
+    language="tsx"
+    frameClassName="bg-neutral-100 dark:bg-neutral-900"
+    lightTheme="catppuccin-latte"
+    darkTheme="tokyo-night"
+    maxCodeHeight={400}
+    showLineNumbers={true}>
+</ComponentPreview>`}>
+    <ComponentPreview
+          code={` function InstallDropdown({ slug }: { slug: string }) {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<PackageManager>("npx");
+  const [copied, setCopied] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+        
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+        
+  const command = packageCommands[selected](slug);
+        
+  const handleCopy = async () => {
+    if (copied) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(command);
+      } else {
+        const el = document.createElement("textarea");
+        el.value = command;
+        el.style.cssText = "position:absolute;left:-9999px;top:-9999px";
+        document.body.appendChild(el);
+        el.focus();
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  };`}
+          language="tsx"
+          frameClassName="bg-neutral-100 dark:bg-neutral-900"
+          lightTheme="one-dark-pro"
+          darkTheme="one-dark-pro"
+          maxCodeHeight={500}
+          showLineNumbers={true}
+        >
+    </ComponentPreview>
+</Preview>
+
+## Installation
+import ManualInstallation from "@/components/mdx/manual-installation";
+
+<ManualInstallation
+  registry="code-preview-block"
+  dependencies="shiki next-themes motion lucide-react react-icons clsx tailwind-merge"
+  utilsCode={`import { ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}`}
+  componentFileName="components/lokalhost_io/code-blocks/component-preview.tsx"
+/>
+
+## Props
+import PropsTable from "@/components/mdx/props-table";
+import {componentPreviewProps} from "./code-preview-props";
+
+<PropsTable rows={componentPreviewProps} />
